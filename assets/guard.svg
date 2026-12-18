@@ -1,0 +1,103 @@
+<svg class="man-svg" viewBox="0 0 160 232" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="cg-stripes" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fff"/>
+      <rect y="3" width="12" height="5.5" fill="#22407a"/>
+    </pattern>
+    <symbol id="cg-mini" viewBox="2 4 116 64">
+  <defs>
+    <linearGradient id="cg-bake" x1="0" x2="1">
+      <stop offset="0" stop-color="#b0601a"/><stop offset=".22" stop-color="#d4862c"/>
+      <stop offset=".5" stop-color="#eeaa50"/><stop offset=".78" stop-color="#d4862c"/>
+      <stop offset="1" stop-color="#b0601a"/>
+    </linearGradient>
+    <clipPath id="cg-body"><path id="cg-shape" d="M12 60 C2 50 10 32 26 25 C38 12 50 8 60 8 C70 8 82 12 94 25 C110 32 118 50 108 60 C102 64 96 60 92 53 C84 47 74 52 60 54 C46 52 36 47 28 53 C24 60 18 64 12 60 Z"/></clipPath>
+  </defs>
+  <use href="#cg-shape" fill="url(#cg-bake)"/>
+  <g clip-path="url(#cg-body)">
+    <path d="M0 62 C30 44 44 58 60 58 C76 58 90 44 120 62" stroke="#7a3d0b" stroke-width="10" fill="none" opacity=".22"/>
+  </g>
+  <g stroke="#9a4f12" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <path d="M47 10 C41 25 41 41 46 52"/><path d="M73 10 C79 25 79 41 74 52"/>
+    <path d="M32 19 C25 29 26 40 32 49"/><path d="M88 19 C95 29 94 40 88 49"/>
+    <path d="M20 31 C14 39 16 48 22 55"/><path d="M100 31 C106 39 104 48 98 55"/>
+  </g>
+  <g fill="#fde2a4" opacity=".75">
+    <ellipse cx="57" cy="20" rx="6" ry="4.5"/>
+    <ellipse cx="38" cy="26" rx="4" ry="3.5" transform="rotate(-30 38 26)"/>
+    <ellipse cx="80" cy="24" rx="4" ry="3.5" transform="rotate(30 80 24)"/>
+    <ellipse cx="24" cy="37" rx="2.8" ry="2.4" transform="rotate(-50 24 37)"/>
+    <ellipse cx="94" cy="35" rx="2.8" ry="2.4" transform="rotate(50 94 35)"/>
+  </g>
+  <use href="#cg-shape" fill="none" stroke="#6e3809" stroke-width="3" stroke-linejoin="round"/></symbol>
+  </defs>
+  <ellipse cx="80" cy="224" rx="40" ry="6" fill="#000" opacity=".13"/>
+  <g class="bob">
+    <!-- legs -->
+    <g class="leg leg-l">
+      <rect x="60" y="158" width="19" height="52" rx="9.5" fill="#2d3748"/>
+      <path d="M56 214 q0 -12 14 -12 q14 0 16 12 z" fill="#3b2a20"/>
+    </g>
+    <g class="leg leg-r">
+      <rect x="81" y="158" width="19" height="52" rx="9.5" fill="#2d3748"/>
+      <path d="M78 214 q0 -12 14 -12 q14 0 16 12 z" fill="#3b2a20"/>
+    </g>
+    <!-- throwing arm -->
+    <g class="arm-throw">
+      <rect x="43" y="112" width="18" height="44" rx="9" fill="url(#cg-stripes)"/>
+      <circle cx="52" cy="158" r="9.5" fill="#f7c9a0"/>
+    </g>
+    <!-- torso: breton shirt tucked into trousers -->
+    <rect x="50" y="106" width="60" height="62" rx="22" fill="url(#cg-stripes)"/>
+    <path d="M98 110 q12 6 12 24 v12 q0 14 -12 18 z" fill="#000" opacity=".07"/>
+    <rect x="54" y="152" width="52" height="18" rx="9" fill="#2d3748"/>
+    <!-- scarf -->
+    <path d="M62 104 q18 10 36 0 l-4 10 q-14 6 -28 0 z" fill="#e53e3e"/>
+    <path d="M86 110 l10 22 l-9 -2 l-6 -18 z" fill="#c53030"/>
+    <circle cx="84" cy="111" r="6" fill="#c53030"/>
+    <!-- bag arm and bag of croissants -->
+    <g transform="rotate(-28 106 116)">
+      <rect x="99" y="112" width="18" height="36" rx="9" fill="url(#cg-stripes)"/>
+    </g>
+    <use href="#cg-mini" x="108" y="118" width="26" height="14" transform="rotate(-18 121 125)"/>
+    <use href="#cg-mini" x="124" y="120" width="26" height="14" transform="rotate(14 137 127)"/>
+    <path d="M112 130 h40 l-3 52 q0 4 -4 4 h-26 q-4 0 -4 -4 z" fill="#dcb47e"/>
+    <path d="M140 130 h12 l-3 52 q0 4 -4 4 h-8 z" fill="#c69a60"/>
+    <path d="M112 130 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 z" fill="#c69a60"/>
+    <circle cx="132" cy="160" r="9" fill="none" stroke="#a47a44" stroke-width="2"/>
+    <path d="M127 162 q5 -8 10 0" fill="none" stroke="#a47a44" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="118" cy="140" r="9.5" fill="#f7c9a0"/>
+    <!-- head -->
+    <circle class="face" cx="41" cy="74" r="9" fill="#eaa77f"/>
+    <circle class="face" cx="119" cy="74" r="9" fill="#eaa77f"/>
+    <ellipse class="face" cx="80" cy="70" rx="40" ry="39" fill="#f7c9a0"/>
+    <path d="M44 52 q-4 12 0 26 l6 -2 q-3 -12 2 -22 z" fill="#4a2c1a"/>
+    <path d="M116 52 q4 12 0 26 l-6 -2 q3 -12 -2 -22 z" fill="#4a2c1a"/>
+    <ellipse cx="55" cy="86" rx="7" ry="4.5" fill="#f38b8b" opacity=".45"/>
+    <ellipse cx="105" cy="86" rx="7" ry="4.5" fill="#f38b8b" opacity=".45"/>
+    <g class="eyes">
+      <ellipse cx="66" cy="69" rx="9.5" ry="11.5" fill="#fff"/>
+      <ellipse cx="94" cy="69" rx="9.5" ry="11.5" fill="#fff"/>
+      <ellipse cx="69" cy="71" rx="5.5" ry="7" fill="#1f1f24"/>
+      <ellipse cx="97" cy="71" rx="5.5" ry="7" fill="#1f1f24"/>
+      <circle cx="71" cy="68" r="2" fill="#fff"/>
+      <circle cx="99" cy="68" r="2" fill="#fff"/>
+    </g>
+    <g class="brows" stroke="#4a2c1a" stroke-width="5.5" fill="none" stroke-linecap="round">
+      <path d="M56 55 q10 -6 19 -1"/><path d="M85 50 q10 -5 19 2"/>
+    </g>
+    <g class="brows-angry" stroke="#4a2c1a" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M56 50 L76 58"/><path d="M84 58 L104 50"/>
+    </g>
+    <ellipse cx="81" cy="84" rx="9" ry="8" fill="#eaa77f"/>
+    <path d="M73 98 q8 9 16 0 z" fill="#9b2c2c"/>
+    <path d="M81 90 C73 84 61 86 55 93 C51 98 45 97 45 91 C42 99 50 105 59 101 C67 97 75 97 81 95 C87 97 95 97 103 101 C112 105 120 99 117 91 C117 97 111 98 107 93 C101 86 89 84 81 90 Z" fill="#4a2c1a"/>
+    <!-- beret -->
+    <ellipse cx="78" cy="33" rx="46" ry="14" transform="rotate(-8 78 33)" fill="#1f2433"/>
+    <ellipse cx="66" cy="27" rx="20" ry="4" transform="rotate(-8 66 27)" fill="#fff" opacity=".12"/>
+    <path d="M84 21 q1 -7 7 -9" stroke="#1f2433" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <g class="anger" stroke="#e53e3e" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M128 24 q7 5 14 0"/><path d="M128 42 q7 -5 14 0"/><path d="M126 26 q5 7 0 14"/><path d="M144 26 q-5 7 0 14"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>L’Opérateur · La poste pneumatique</title>
+    <style>
+      :root {
+        --brass: #e6be7a;
+        --ink: #2e3027;
+        --paper: #f5e6bd;
+        --green: #102e29;
+        --red: #9b3326;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: radial-gradient(
+          ellipse at 49% 0,
+          #32594a 0,
+          #153832 46%,
+          #081c1b 100%
+        );
+        color: var(--paper);
+        margin: 0;
+        min-height: 100svh;
+        font:
+          15px/1.48 'Courier New',
+          monospace;
+      }
+      body:before {
+        content: '';
+        inset: 0;
+        position: fixed;
+        pointer-events: none;
+        opacity: 0.29;
+        background: repeating-linear-gradient(
+          135deg,
+          #ffffff08 0 1px,
+          transparent 1px 4px
+        );
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        border: none;
+        cursor: pointer;
+        background: none;
+      }
+      button:focus-visible {
+        outline: 3px solid #efba5f;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        pointer-events: none;
+        opacity: 0.42;
+      }
+      button:hover {
+        color: white;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+        font-weight: 400;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+      }
+      h1 {
+        font-size: clamp(30px, 3vw, 57px);
+        font-style: italic;
+        letter-spacing: -0.056em;
+      }
+      h2 {
+        font-size: clamp(28px, 3.2vw, 58px);
+        line-height: 1.12;
+        letter-spacing: -0.042em;
+      }
+      header,
+      footer,
+      nav,
+      .row,
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        justify-content: space-between;
+      }
+      header,
+      footer {
+        padding: 14px 0;
+        border-bottom: 3px double #c69e5c8f;
+        position: relative;
+      }
+      header small,
+      footer button {
+        color: var(--brass);
+      }
+      footer {
+        border-bottom: none;
+        border-top: 3px double #c69e5c8f;
+        font-size: 13px;
+      }
+      small,
+      .label {
+        font: bold 11px/1.48 'Courier New';
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      main {
+        margin: auto;
+        width: min(94%, 1480px);
+      }
+      #mark {
+        display: flex;
+        gap: 17px;
+        align-items: center;
+      }
+      #mark:before {
+        content: 'PTT';
+        display: grid;
+        place-content: center;
+        font: bold 15px Georgia;
+        color: var(--brass);
+        width: 48px;
+        height: 48px;
+        border: 4px double var(--brass);
+        border-radius: 50%;
+      }
+      #lamp {
+        display: inline-block;
+        background: #fdc360;
+        box-shadow: 0 0 16px #fabb54;
+        border: 2px solid #ac6f26;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        margin-right: 10px;
+      }
+      #desk {
+        display: grid;
+        grid-template-columns: 18fr 48fr 30fr;
+        gap: 2vw;
+        align-items: stretch;
+        padding: 4vh 0;
+        min-height: calc(100svh - 154px);
+      }
+      #tube,
+      #dispatch,
+      #right {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        align-items: center;
+        position: relative;
+      }
+      #tube {
+        border-radius: 124px 124px 10px 10px;
+        border: 1px solid #cda15f70;
+        background: linear-gradient(90deg, #091e1ce6, #12241e60, #081714a6);
+        padding: 20px 10px;
+        text-align: center;
+      }
+      #pipe {
+        position: relative;
+        height: clamp(120px, 31vh, 420px);
+        width: min(55%, 96px);
+        background: linear-gradient(
+          90deg,
+          #4b361c,
+          #c18948 9%,
+          #f6da89 20%,
+          #865328 55%,
+          #482913 77%,
+          #ae7c43 90%,
+          #452710
+        );
+        box-shadow: 14px 13px 23px #040e0bb8;
+        border-radius: 50% 50% 6px 6px/9% 9% 6px 6px;
+      }
+      #pipe:before,
+      #pipe:after {
+        content: '';
+        position: absolute;
+        background: inherit;
+        width: 120%;
+        left: -10%;
+        top: 12%;
+        height: 12%;
+        box-shadow: 0 4px 6px #251301;
+        border: 1px solid #432a10;
+        border-radius: 12%;
+      }
+      #pipe:after {
+        top: auto;
+        bottom: 0;
+        height: 14%;
+      }
+      #mouth {
+        background: #170e09;
+        position: absolute;
+        bottom: -9px;
+        left: -7%;
+        width: 115%;
+        height: 23px;
+        z-index: 1;
+        border: 4px solid #ad874b;
+        border-radius: 50%;
+      }
+      #can {
+        height: 100px;
+        width: 61px;
+        background: linear-gradient(
+          90deg,
+          #5e2815,
+          #a95a2b,
+          #491d11 67%,
+          #733d1e
+        );
+        border: solid #e1b478;
+        border-width: 10px 0;
+        border-radius: 8px;
+        box-shadow: 0 9px 12px #0005;
+        transform: rotate(8deg);
+        position: relative;
+      }
+      #can:after {
+        content: '✦';
+        font: 23px Georgia;
+        display: grid;
+        place-items: center;
+        position: absolute;
+        inset: 20px 0;
+        color: #634721;
+        background: var(--brass);
+      }
+      #can.ready {
+        animation: arrive 0.45s ease-out;
+      }
+      @keyframes arrive {
+        from {
+          translate: 0 -95px;
+          rotate: -15deg;
+        }
+        to {
+          translate: 0 0;
+        }
+      }
+      #dispatch {
+        isolation: isolate;
+      }
+      #paper,
+      .paper {
+        width: 100%;
+        position: relative;
+        color: var(--ink);
+        background: linear-gradient(102deg, #e3d0a6, #fff1ce 34%, #ead8b0 100%);
+        box-shadow:
+          0 18px 35px #06131163,
+          0 2px #baa474;
+        outline: 1px solid #ae9368;
+        outline-offset: -9px;
+        padding: clamp(23px, 3vw, 60px);
+      }
+      #paper {
+        transform: rotate(-1.2deg);
+        min-height: clamp(322px, 46vh, 640px);
+        font-size: clamp(15px, 1.37vw, 23px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      #paper:after {
+        content: 'PARIS · 1926';
+        position: absolute;
+        top: 30px;
+        right: 26px;
+        border: 3px double #93332694;
+        padding: 7px;
+        rotate: 12deg;
+        font: bold 11px monospace;
+        color: #8e4037;
+      }
+      #address {
+        font-weight: bold;
+        padding-right: 85px;
+        font-size: 0.85em;
+      }
+      #letter {
+        white-space: pre-line;
+        line-height: 1.64;
+      }
+      #paper small {
+        color: #8a623b;
+      }
+      #paper.fresh {
+        animation: read 0.38s ease;
+      }
+      @keyframes read {
+        from {
+          transform: translate(-30px, 3px) rotate(-6deg);
+          opacity: 0.1;
+        }
+      }
+      #paper.burn {
+        animation: burn 0.45s ease forwards;
+      }
+      @keyframes burn {
+        to {
+          filter: sepia(1) brightness(0.14);
+          scale: 0.8;
+          opacity: 0;
+        }
+      }
+      #actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .key,
+      #map button,
+      .level {
+        border: 1px solid #c89e5e99;
+        background: #102b25;
+        box-shadow: 0 3px 0 #091a13;
+        padding: 11px 16px;
+        font: bold 13px monospace;
+        letter-spacing: 0.04em;
+      }
+      .key:hover,
+      #map button:hover,
+      .level:hover {
+        background: #436555;
+        color: #ffefd2;
+        border-color: #fed089;
+      }
+      .gold,
+      .level.sel {
+        color: #2a2010;
+        background: linear-gradient(#f4d698, #d2a663);
+        box-shadow: 0 3px #8b633b;
+      }
+      #destroy {
+        background: #682f28;
+      }
+      #note {
+        background: #252824;
+        border: 2px solid #947943;
+        box-shadow: 0 5px #0f1712;
+        padding: 18px;
+        width: 100%;
+        font-size: 14px;
+      }
+      #note h3 {
+        color: #f4d198;
+        font-size: 24px;
+        margin-bottom: 7px;
+      }
+      #note small {
+        color: #cdad73;
+      }
+      #map {
+        width: 100%;
+        position: relative;
+        display: grid;
+        gap: 5px;
+        grid-template-columns: repeat(5, 1fr);
+        background: #eee1bc;
+        padding: 13px;
+        box-shadow: 0 4px 12px #1117;
+        outline: 1px solid #a79064;
+        outline-offset: -6px;
+      }
+      #map button {
+        padding: 13px 0;
+        font: 18px Georgia;
+        border: 1px solid #ad9566;
+        background: #1b4940;
+        box-shadow: none;
+      }
+      #map button:nth-child(3n) {
+        background: #265447;
+      }
+      #map button:hover {
+        background: #a67330;
+      }
+      #clock {
+        width: 100%;
+        height: 4px;
+        background: #030e0c70;
+      }
+      #bar {
+        height: 100%;
+        background: #e5bc6e;
+        transform-origin: left;
+      }
+      #status {
+        min-height: 46px;
+        font-size: 14px;
+        text-align: center;
+        color: #f5d28e;
+        text-wrap: balance;
+      }
+      #shadow {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          106deg,
+          transparent 5%,
+          #030807db 39%,
+          #0207069c 55%,
+          transparent 74%
+        );
+        pointer-events: none;
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        font: bold 21px monospace;
+        color: #ffe2a0;
+        animation: walk 3s both;
+      }
+      @keyframes walk {
+        0% {
+          translate: -60% 0;
+          opacity: 0;
+        }
+        20%,
+        80% {
+          opacity: 1;
+        }
+        100% {
+          translate: 50% 0;
+          opacity: 0;
+        }
+      }
+      #intro,
+      #end {
+        min-height: calc(100svh - 150px);
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+        padding: 27px 0;
+        gap: 23px;
+      }
+      #intro h2 {
+        font-style: italic;
+        font-size: clamp(47px, 6vw, 108px);
+      }
+      #intro .paper,
+      #end .paper {
+        width: min(740px, 100%);
+        text-align: left;
+        padding: 28px 36px;
+        line-height: 1.55;
+        font-size: 16px;
+      }
+      #intro .paper small {
+        color: var(--red);
+      }
+      .levels {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: min(740px, 100%);
+        gap: 8px;
+      }
+      .level {
+        font: 18px Georgia;
+        letter-spacing: 0;
+        padding: 13px;
+      }
+      .level small {
+        display: block;
+        margin-bottom: 4px;
+      }
+      #intro b,
+      #end b {
+        color: var(--red);
+      }
+      #end details {
+        padding: 7px 0;
+        border-top: 1px solid #63583e45;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #end details p {
+        font-size: 14px;
+        margin: 8px 0;
+      }
+      #end .paper {
+        max-height: 44vh;
+        overflow: auto;
+      }
+      #brief {
+        margin-top: 8px;
+      }
+      .row {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 950px) {
+        #desk {
+          grid-template-columns: 14fr 49fr 34fr;
+          gap: 1.3vw;
+        }
+        #map button {
+          font-size: 14px;
+          padding: 9px 0;
+        }
+        #note {
+          padding: 12px;
+        }
+        #paper:after {
+          display: none;
+        }
+        #address {
+          padding: 0;
+        }
+        #mark small {
+          display: none;
+        }
+        #tube small {
+          letter-spacing: 0;
+        }
+        .key {
+          padding: 11px 10px;
+        }
+        #pipe {
+          width: 66%;
+        }
+        #can {
+          width: 45px;
+          height: 76px;
+        }
+      }
+      @media (max-width: 690px) {
+        #desk {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          padding: 12px 0;
+        }
+        #tube,
+        #mark:before,
+        #location {
+          display: none;
+        }
+        header {
+          font-size: 11px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        #dispatch,
+        #right {
+          gap: 10px;
+        }
+        #paper {
+          min-height: 205px;
+          gap: 10px;
+          font-size: 14px;
+        }
+        #note {
+          font-size: 12px;
+        }
+        #note h3 {
+          display: inline;
+          font-size: 17px;
+          margin-right: 8px;
+        }
+        #map {
+          gap: 3px;
+        }
+        #map button {
+          padding: 7px 0;
+        }
+        #hintMap {
+          display: none;
+        }
+        #status {
+          min-height: 23px;
+        }
+        #intro .paper,
+        #end .paper {
+          padding: 20px;
+          font-size: 14px;
+        }
+        .level {
+          font-size: 15px;
+          padding: 10px 3px;
+        }
+        footer {
+          font-size: 11px;
+        }
+        .row {
+          gap: 9px;
+        }
+        footer small {
+          letter-spacing: 0;
+        }
+        #intro,
+        #end {
+          padding: 20px 0;
+          gap: 16px;
+        }
+        #lamp {
+          margin-right: 2px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div id="mark">
+          <h1>L’Opérateur</h1>
+          <small>Paris · 1926</small>
+        </div>
+        <div id="cover">
+          <i id="lamp"></i><span id="readout">Bureau du Louvre</span>
+        </div>
+      </header>
+      <section id="intro">
+        <small>Deuxième Bureau &nbsp; ◆ &nbsp; Strictement confidentiel</small>
+        <h2>The night post.</h2>
+        <div class="paper">
+          <small>Orders for the operator</small>
+          <p id="brief"></p>
+        </div>
+        <div class="levels">
+          <button class="level sel" data-level="0">
+            <small>A1 · Names</small>The addressee</button
+          ><button class="level" data-level="1">
+            <small>A2 · Weather</small>The forecast</button
+          ><button class="level" data-level="2">
+            <small>B1 · Grammar</small>The deliberate error
+          </button>
+        </div>
+        <div class="row">
+          <button id="short" class="key gold">Express · 5 letters</button
+          ><button id="long" class="key">Night shift · 10 letters</button>
+        </div>
+        <small
+          >Express is untimed. On the night shift, watch for the
+          supervisor.</small
+        >
+      </section>
+      <section id="desk" hidden>
+        <div id="tube">
+          <small>Tube № 7</small>
+          <div id="pipe"><div id="mouth"></div></div>
+          <button id="can" aria-label="Open canister"></button
+          ><small id="count"></small>
+        </div>
+        <div id="dispatch">
+          <div id="clock"><div id="bar"></div></div>
+          <div id="paper" lang="fr">
+            <div id="address"></div>
+            <p id="letter"></p>
+            <small id="signed"></small>
+          </div>
+          <div id="actions">
+            <button id="open" class="key gold">Open canister ↵</button
+            ><button class="key gold" id="copy">Copy · C</button
+            ><button class="key" id="destroy">Burn · B</button>
+          </div>
+          <p id="status" role="status"></p>
+        </div>
+        <div id="right">
+          <div id="note">
+            <small>Agent’s notebook</small>
+            <h3></h3>
+            <p id="code"></p>
+          </div>
+          <small id="hintMap">Route ordinary post by district</small>
+          <div id="map"></div>
+        </div>
+      </section>
+      <section id="end" hidden>
+        <small>After-action report</small>
+        <h2 id="result"></h2>
+        <div class="paper" id="report"></div>
+        <div class="row">
+          <button class="key gold" id="next">Next case</button
+          ><button class="key" id="again">Replay shift</button
+          ><button class="key" id="back">All cases</button>
+        </div>
+      </section>
+      <footer>
+        <small id="location">Postes · Télégraphes · Téléphones</small
+        ><span id="score">Service de nuit</span>
+        <nav>
+          <button id="mute">Sound on</button><button id="reset">Restart</button>
+        </nav>
+      </footer>
+    </main>
+    <div id="shadow" hidden>Le chef · Hide the notebook</div>
+  <script>(()=>{var t=e=>document.querySelector(e);var S,I=!1;function D(){if(!(!window.AudioContext||I))return S??=new AudioContext,S.state==="suspended"&&S.resume(),S}function h(e=440,n=.3,r=.04,a="sine",u=e,f=0){let c=D();if(!c)return;let d=c.createOscillator(),i=c.createGain(),o=c.currentTime+f;d.type=a,d.frequency.setValueAtTime(e,o),d.frequency.exponentialRampToValueAtTime(u,o+n),i.gain.setValueAtTime(1e-5,o),i.gain.linearRampToValueAtTime(r,o+.012),i.gain.exponentialRampToValueAtTime(1e-5,o+n),d.connect(i).connect(c.destination),d.start(o),d.stop(o+n+.01)}function H(e=330){[1,1.5,2,2.5].forEach((n,r)=>h(e*n,.8,.043,"sine",e*n,r*.108))}function k(e=.22,n=1200,r=.08){let a=D();if(!a)return;let u=a.createBuffer(1,Math.floor(a.sampleRate*e),a.sampleRate),f=u.getChannelData(0);for(let o=0;o<f.length;o++)f[o]=(Math.random()*2-1)*(1-o/f.length)**1.6;let c=a.createBufferSource(),d=a.createBiquadFilter(),i=a.createGain();d.frequency.value=n,i.gain.value=r,c.buffer=u,c.connect(d).connect(i).connect(a.destination),c.start()}function G(e,n){let r=t("#mute");r.onclick=()=>{I=!I,r.textContent=I?"Sound off":"Sound on",h()};let a=t("#reset"),u;a.onclick=()=>{a.dataset.armed?(n(),f()):(a.dataset.armed="1",a.textContent="Confirm reset?",u=setTimeout(f,3e3))};function f(){clearTimeout(u),delete a.dataset.armed,a.textContent="Restart"}addEventListener("keydown",c=>{c.key==="Escape"&&parent!==window&&parent.postMessage("return-to-arcade","*")})}var q=[["M. Renard","Copy any letter addressed to M. Renard. Route all the others to the numbered arrondissement in the address.","The cell uses a single contact, <b>M. Renard</b>. Copy his mail. For everyone else, read the address and select the district number on the map."],["Le temps","Copy descriptions of the weather. People, paintings and good moods don\u2019t count.","The code is a <b>weather report</b>. \u201CIl fait beau\u201D is about the weather. \u201CIl est beau\u201D describes a person. Copy the first. Route the second to its district."],["La faute","A deliberate grammar error betrays the ring. Copy faulty French. Route correct sentences.","Le Cercle signs its messages with <b>deliberate grammar mistakes</b>. Copy the faulty letters. Route the ones written in correct French. You\u2019ll get the corrections after your shift."]],ne=[["Je garde deux places pour ce soir. Venez avant huit heures.","I\u2019m saving two seats for tonight. Come before eight."],["Votre robe est pr\xEAte. Passez demain \xE0 la boutique.","Your dress is ready. Come by the shop tomorrow."],["Le d\xEEner est servi \xE0 sept heures. Apporte du pain.","Dinner is at seven. Bring bread."],["Mon fr\xE8re arrive demain \xE0 la gare de Lyon.","My brother arrives tomorrow at the Gare de Lyon."],["La toile est vendue. Passez prendre le cadre.","The painting is sold. Come collect the frame."],["J\u2019ai retrouv\xE9 les clefs sous votre fauteuil.","I found the keys under your armchair."],["Le colis attend chez le concierge.","The parcel is with the caretaker."],["Je vous \xE9cris de la part de ma s\u0153ur.","I\u2019m writing on behalf of my sister."],["Le libraire ferme le lundi. Revenez mardi.","The bookseller is closed on Mondays. Come back Tuesday."],["Ne vous inqui\xE9tez pas. Le chat est rentr\xE9.","Don\u2019t worry. The cat came home."]],Y=[[["Mon fr\xE8re est beau dans son costume gris.","My brother looks handsome in his grey suit."],["Il fait beau sur les quais.","The weather is fine along the river."]],[["Le caf\xE9 est encore chaud.","The coffee is still hot."],["Il fera chaud demain.","It will be hot tomorrow."]],[["Elle a froid dans cette grande salle.","She feels cold in this big room."],["Il fait froid ce matin.","The weather is cold this morning."]],[["Le portrait est magnifique.","The portrait is magnificent."],["La pluie tombe sur Paris.","Rain is falling on Paris."]],[["La salle est pleine ce soir.","The hall is full tonight."],["Le vent se l\xE8ve au nord.","The wind is picking up in the north."]],[["Il fait un g\xE2teau pour sa m\xE8re.","He\u2019s making a cake for his mother."],["Il neige sur les toits.","It\u2019s snowing on the rooftops."]],[["Le ciel de ce tableau est trop clair.","The sky in this painting is too light."],["Le brouillard cache le pont.","The fog hides the bridge."]]],re=[["Je suis all\xE9 au parc hier.","J\u2019ai all\xE9 au parc hier.","I went to the park yesterday.","Aller takes \xEAtre in the pass\xE9 compos\xE9."],["Elle est partie avant midi.","Elle est parti avant midi.","She left before noon.","With \xEAtre the participle agrees with elle."],["Nous avons re\xE7u votre lettre.","Nous avez re\xE7u votre lettre.","We received your letter.","Nous takes avons."],["Les fleurs sont rouges.","Les fleurs sont rouge.","The flowers are red.","Rouge agrees with the plural fleurs."],["Ils ont pris le train.","Ils ont prend le train.","They took the train.","The past participle of prendre is pris."],["Tu viens demain matin.","Tu vient demain matin.","You\u2019re coming tomorrow morning.","Tu takes viens."],["Elle a deux nouveaux tableaux.","Elle a deux nouveau tableaux.","She has two new paintings.","Nouveaux is the masculine plural."],["Je ne connais pas cet homme.","Je ne connais pas cette homme.","I don\u2019t know that man.","Use cet before a masculine noun starting with a silent h."],["Les enfants jouent ici.","Les enfants joue ici.","The children play here.","Les enfants takes the plural jouent."],["Vous \xEAtes en avance.","Vous sommes en avance.","You\u2019re early.","Vous takes \xEAtes."]],ae=["Mme. Leblanc","M. Bernard","Mlle Moreau","M. Renaud","Mme Renard","M. Robert","Mme Fontaine","M. Martin","Mme Lambert","M. Laurent"],oe=["rue des Archives","boulevard Voltaire","rue de la Paix","rue du Bac","rue des \xC9coles","rue du Temple","quai de la Seine","rue de Rivoli","boulevard Saint-Germain","avenue de Clichy"],E=e=>Math.floor(Math.random()*e);function b(e){let n=[...e];for(let r=n.length-1;r>0;r--){let a=E(r+1);[n[a],n[r]]=[n[r],n[a]]}return n}var l=0,m=!1,w=[],s="intro",g=0,p=0,V=0,L=0,M=[],y=!1,N=0,B=0,U=0,W=0,X=[17,18,19,20,12,8,9,10,11,3,16,2,1,4,5,15,7,6,14,13];t("#map").innerHTML=X.map(e=>'<button data-d="'+e+'">'+e+(e===1?"\u1D49\u02B3":"\u1D49")+"</button>").join("");function J(e){for(let n of["intro","desk","end"])t("#"+n).hidden=e!==n;t("#shadow").hidden=!0,y=!1}function R(e){l=e,s="intro",J("intro"),document.querySelectorAll(".level").forEach((n,r)=>n.classList.toggle("sel",l===r)),t("#brief").innerHTML=q[e][2]+" <b>Burn</b> any explicit order to kill. Keep suspicion below 100%.",t("#readout").textContent="Bureau du Louvre",t("#score").textContent="Service de nuit"}function ie(){let e=m?10:5,n=b(Array.from({length:e},(i,o)=>o<(m?4:2))),r=b(ne),a=b(ae),u=b(X),f=b(re),c=[b(Y),b(Y)],d=m?n.lastIndexOf(!0):-1;return n.map((i,o)=>{let F=i&&!l?"M. Renard":a[o],x,T,C="",Q=u[o],K=i?"copy":"route";if(l===0&&([x,T]=r[o],C=i?"The addressee is M. Renard.":"The addressee is "+F+"."),l===1&&([x,T]=c[+i].pop()[+i],C=i?"This is a weather report.":"This describes something other than the weather."),l===2){let[O,Z,ee,te]=f[o];x=i?Z:O,T=ee,C=(i?"Correction \u2014 "+O+" ":"Correct as written. ")+te}return o===d&&(K="burn",x="Ordre secret. Tuez le t\xE9moin avant minuit.",T="Secret order. Kill the witness before midnight.",C="\u201CTuez\u201D is an explicit kill order. Burn it."),{action:K,name:F,district:Q,body:x,english:T,why:C,address:4+E(85)+" "+oe[o],from:["Lucien","C\xE9cile","Jules","Camille","Louise"][E(5)]}})}function z(e){m=e,g=0,L=p=V=0,M=[],w=ie(),J("desk"),t("h3").textContent=q[l][0],t("#code").textContent=q[l][1]+" Burn explicit kill orders.",t("#clock").hidden=!m,j()}function $(){t("#readout").textContent="Suspicion "+p+"%",t("#score").textContent=V+" pts  \xB7  Streak "+L,t("#count").textContent="Letter "+(g+1)+" / "+w.length}function A(){t("#open").hidden=s!=="waiting",t("#can").disabled=s!=="waiting";for(let e of["copy","destroy"])t("#"+e).hidden=s==="waiting",t("#"+e).disabled=s!=="read"||y;document.querySelectorAll("#map button").forEach(e=>e.disabled=s!=="read")}function j(){s="waiting",y=!1,t("#shadow").hidden=!0,$(),t("#can").className="ready",t("#paper").className="",t("#address").textContent="Poste pneumatique",t("#letter").textContent="Un pli vient d\u2019arriver.",t("#signed").textContent="Paris \xB7 "+(g+1)+" / "+w.length,t("#status").textContent="Open the cylinder to read the letter.",t("#bar").style.transform="scaleX(1)",h(101,.28,.12,"triangle",40),k(.5,1600,.18),h(122,.12,.09,"triangle",65,.28),A(),(g===0||m)&&P()}function P(){if(s!=="waiting")return;s="read";let e=w[g];t("#can").className="",t("#paper").className="fresh",t("#address").innerHTML=e.name+"<br>"+e.address+"<br>Paris, "+e.district+(e.district===1?"er":"e")+" arrondissement",t("#letter").textContent=e.body,t("#signed").textContent="Sign\xE9 \xB7 "+e.from,t("#status").textContent=m?"Route by district, copy the code or burn a kill order.":"Take your time. Select a district for ordinary mail.";let n=performance.now();N=n+[1e4,14e3,17500][l],B=m&&[2,6].includes(g)?n+1350:1/0,U=B+3e3,k(.26,4300,.086),A()}function v(e,n=0){if(s!=="read"||y&&["copy","burn"].includes(e))return;let r=w[g],a=e===r.action&&(e!=="route"||r.district===n);s="feedback",y=!1,t("#shadow").hidden=!0,A();let u=r.action==="route"?"District "+r.district:r.action==="copy"?"Copy":"Burn";a?(L++,V+=10*L+(r.action==="route"?0:15),h(460,.36),h(690,.42,.04,"sine",690,.09)):(p=Math.min(100,p+(e==="burn"?40:e==="copy"?30:20)),L=0,h(125,.45,.12,"triangle",72)),e==="burn"&&(t("#paper").className="burn",k(.56,3900,.1)),e==="copy"&&(k(.46,2e3,.1),h(180,.12,.03,"triangle",79)),e==="route"&&k(.34,1e3,.19),M.push({...r,ok:a,correct:u}),$(),t("#status").textContent=(a?"Correct. ":"Expected "+u+". ")+r.why,W=performance.now()+(e==="copy"?1600:1250)}function se(){s="end",J("end");let e=M.filter(n=>n.ok).length;t("#result").textContent=(p>=100?"Cover blown. ":"Shift complete. ")+e+" / "+M.length+" correct.",t("#report").innerHTML=M.map((n,r)=>"<details "+(n.ok?"":"open")+"><summary>"+(n.ok?"\u2713":"\xD7")+" "+(r+1)+" \xB7 "+n.correct+" \u2014 "+n.name+'</summary><p lang="fr">'+n.body+"</p><p>"+n.english+"</p><p><b>"+n.why+"</b></p></details>").join(""),t("#next").textContent=l===2?"First case":"Next case \u2192",t("#next").hidden=p>=100,p<100&&H(245)}function _(e){if(s==="read"&&m){let n=e>=B&&e<U;y!==n&&(y=n,t("#shadow").hidden=!n,A(),n&&(h(94,.52,.18,"triangle",47),h(81,.48,.11,"triangle",37,.48))),t("#bar").style.transform="scaleX("+Math.max(0,(N-e)/[1e4,14e3,17500][l])+")",e>=N&&v("late")}s==="feedback"&&e>W&&(++g>=w.length||p>=100?se():j()),requestAnimationFrame(_)}t(".levels").onclick=e=>{let n=e.target.closest("button");n&&R(+n.dataset.level)};t("#short").onclick=()=>z(!1);t("#long").onclick=()=>z(!0);t("#map").onclick=e=>{e.target.dataset.d&&v("route",+e.target.dataset.d)};t("#open").onclick=t("#can").onclick=P;t("#copy").onclick=()=>v("copy");t("#destroy").onclick=()=>v("burn");t("#next").onclick=()=>R((l+1)%3);t("#back").onclick=()=>R(l);t("#again").onclick=()=>z(m);addEventListener("keydown",e=>{e.ctrlKey||e.metaKey||e.repeat||(e.key==="Enter"&&s==="waiting"&&(e.preventDefault(),P()),e.code==="KeyC"&&v("copy"),e.code==="KeyB"&&v("burn"))});G("paris",()=>R(l));R(0);requestAnimationFrame(_);})();
+</script></body>
+</html>

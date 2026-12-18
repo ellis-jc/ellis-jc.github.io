@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Little Von · A first wonder</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #100e29;
+        color: #fff7e6;
+        font: 15px/1.4 system-ui;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      header,
+      footer,
+      #views,
+      #stats,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      footer {
+        position: absolute;
+        left: 3%;
+        right: 3%;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      header {
+        top: 4%;
+        align-items: flex-start;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: italic 38px Georgia;
+        letter-spacing: -2px;
+      }
+      small {
+        font: 11px/1.5 monospace;
+        letter-spacing: 0.16em;
+        color: #7cf0e2;
+        text-transform: uppercase;
+      }
+      button {
+        cursor: pointer;
+        pointer-events: auto;
+        border: 1px solid #dbc5ff52;
+        color: inherit;
+        background: #171433df;
+        padding: 10px 15px;
+        border-radius: 25px;
+        font: 600 13px system-ui;
+      }
+      button:hover,
+      button.on {
+        border-color: #ffe7b2;
+        color: #ffe7b2;
+      }
+      button:disabled {
+        opacity: 0.64;
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 2px solid #8afae5;
+      }
+      #stats {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        max-width: 64%;
+      }
+      #stats span {
+        background: #171433c9;
+        border-radius: 10px;
+        text-align: right;
+        padding: 9px 14px;
+        font: 600 17px system-ui;
+      }
+      #stats b {
+        font: 12px system-ui;
+        color: #c9c2df;
+        margin-right: 8px;
+      }
+      footer {
+        bottom: 4%;
+        align-items: end;
+      }
+      #log {
+        pointer-events: auto;
+        max-width: 560px;
+        width: 55%;
+        background: linear-gradient(125deg, #171733f5, #292047f2);
+        padding: 19px 23px;
+        border: 1px solid #a99cc641;
+        border-radius: 22px;
+        box-shadow: 0 10px 35px #0002;
+      }
+      h2 {
+        font: 28px Georgia;
+        letter-spacing: -0.6px;
+        margin: 4px 0 6px;
+      }
+      p {
+        font-size: 14px;
+        color: #d5d0ea;
+      }
+      #go {
+        background: #ffcf88;
+        color: #281b31;
+        border: 0;
+        font-size: 14px;
+        padding: 11px 19px;
+      }
+      #choices {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 13px;
+      }
+      #side {
+        text-align: right;
+        max-width: 40%;
+        text-shadow: 0 2px 6px #100825;
+      }
+      #side > div {
+        margin-top: 8px;
+        justify-content: flex-end;
+      }
+      #side p {
+        font-size: 12px;
+        margin: 10px 0;
+        max-width: 320px;
+      }
+      #side button {
+        font-weight: 500;
+      }
+      #toast {
+        pointer-events: none;
+        position: absolute;
+        left: 50%;
+        top: 17%;
+        translate: -50% 0;
+        font: italic clamp(19px, 2.1vw, 32px) Georgia;
+        text-align: center;
+        color: #ffe4af;
+        transition: opacity 0.5s;
+        text-shadow: 0 1px 6px #000;
+      }
+      @media (max-height: 660px), (max-width: 780px) {
+        #log {
+          padding: 11px 16px;
+          width: 62%;
+        }
+        #side {
+          max-width: 37%;
+        }
+        #side p {
+          display: none;
+        }
+        footer {
+          bottom: 2%;
+        }
+        h1 {
+          font-size: 29px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+        p {
+          font-size: 12px;
+        }
+        #stats span {
+          font-size: 13px;
+          padding: 5px;
+        }
+        #stats b {
+          font-size: 10px;
+        }
+        #choices {
+          margin-top: 6px;
+        }
+        button,
+        #go {
+          font-size: 12px;
+          padding: 8px;
+        }
+        #views,
+        .row,
+        #stats {
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+        #stats {
+          max-width: 55%;
+        }
+      }
+      @media (max-width: 540px) {
+        #stats {
+          max-width: 61%;
+        }
+        header {
+          top: 2%;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        #toast {
+          top: 19%;
+          width: 94%;
+        }
+        footer {
+          flex-direction: column-reverse;
+          align-items: stretch;
+        }
+        #log,
+        #side {
+          width: 100%;
+          max-width: 100%;
+        }
+        #side {
+          display: flex;
+          justify-content: space-between;
+          align-items: end;
+        }
+        #side button {
+          font-size: 11px;
+        }
+        #side .row {
+          display: none;
+        }
+        #choices {
+          flex-wrap: wrap;
+        }
+        small {
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      aria-label="Explore the planetary surface or fly between worlds"
+    ></canvas>
+    <header>
+      <div>
+        <h1>Little Von</h1>
+        <small id="place"></small>
+      </div>
+      <div id="stats"></div>
+    </header>
+    <div id="toast" role="status"></div>
+    <footer>
+      <section id="log">
+        <small id="chapter"></small>
+        <h2></h2>
+        <p id="hint"></p>
+        <div id="choices"></div>
+      </section>
+      <div id="side">
+        <div id="views"></div>
+        <p>
+          Click to fly · WASD to steer · Space to act<br />1 Pilot &nbsp; 2
+          Command &nbsp; 3 Hive
+        </p>
+        <div class="row">
+          <button id="mute">Sound on</button><button id="reset">Restart</button>
+        </div>
+      </div>
+    </footer>
+  <script>(()=>{var w=e=>document.querySelector(e),D=(e,o,s)=>Math.max(o,Math.min(s,e));function G(e){return()=>(e=Math.imul(1664525,e)+1013904223>>>0,e/4294967296)}var q,z=!1;function Se(){if(!(!window.AudioContext||z))return q??=new AudioContext,q.state==="suspended"&&q.resume(),q}function W(e=440,o=.3,s=.04,n="sine",i=e,r=0){let l=Se();if(!l)return;let f=l.createOscillator(),p=l.createGain(),y=l.currentTime+r;f.type=n,f.frequency.setValueAtTime(e,y),f.frequency.exponentialRampToValueAtTime(i,y+o),p.gain.setValueAtTime(1e-5,y),p.gain.linearRampToValueAtTime(s,y+.012),p.gain.exponentialRampToValueAtTime(1e-5,y+o),f.connect(p).connect(l.destination),f.start(y),f.stop(y+o+.01)}function A(e=330){[1,1.5,2,2.5].forEach((o,s)=>W(e*o,.8,.043,"sine",e*o,s*.108))}function se(e,o){let s=w("#mute");s.onclick=()=>{z=!z,s.textContent=z?"Sound off":"Sound on",W()};let n=w("#reset"),i;n.onclick=()=>{n.dataset.armed?(o(),r()):(n.dataset.armed="1",n.textContent="Confirm reset?",i=setTimeout(r,3e3))};function r(){clearTimeout(i),delete n.dataset.armed,n.textContent="Restart"}addEventListener("keydown",l=>{l.key==="Escape"&&parent!==window&&parent.postMessage("return-to-arcade","*")})}var le=(e,o)=>{try{localStorage.setItem("rabbit-v2:"+e,JSON.stringify(o))}catch{}},fe=e=>{try{return JSON.parse(localStorage.getItem("rabbit-v2:"+e))}catch{return null}};var $=w("canvas"),a=$.getContext("2d"),X=document.createElement("canvas"),k=X.getContext("2d"),u=[["Rhea","Ferrite","#ffad80","#58395c",295,365],["Iona","Silica","#77eee3","#20516c",610,205],["Cinder","Thermals","#ff7a65","#74354d",895,390],["Vesper","Prisms","#d7a5ff","#564886",707,431]],me=()=>({phase:0,world:0,view:0,x:445,y:408,stock:[0,0,0,0],mines:[0,0,0,0],routes:[!0,!1,!1,!1],fleet:[0,0,0,0],bins:[0,0,0,0],time:0,replicas:[0,0,0,0],plates:0,refinery:!1,forge:0,packets:0,foundry:0,carrier:[0,0,0,0],rate:1}),t=fe("von")||me(),b,g,Y,S,O=1,J=600,R=0,ce=performance.now(),v=null,c=null,_=0,ee=0,j={},oe=[],de="";var V=0,M=[760,371],x=[375,396],ye=[516,324],ue=[920,458],N=[524,369];function ie(){b=innerWidth,g=innerHeight,S=Math.min(devicePixelRatio,2),Y=Math.min(b/1100,g/710),$.width=b*S,$.height=g*S,we()}function d(e,o,s,n,i,r,l=0){e.fillStyle=r,e.beginPath(),e.ellipse(o,s,n,i,l,0,Math.PI*2),e.fill()}function T(e,o,s,n,i){let r=e.createRadialGradient(o,s,0,o,s,n);r.addColorStop(0,i),r.addColorStop(1,i.slice(0,7)+"00"),d(e,o,s,n,n,r)}function Q(e,o,s,n,i,r){e.save(),e.translate(o,s),e.rotate(-.24),T(e,0,0,n*1.48,i+"47");let l=G(333),f=(y,h)=>{for(let m=0;m<19;m++)e.strokeStyle=m%3?i+"65":"#fff0bf85",e.lineWidth=n*.008,e.beginPath(),e.ellipse(0,0,n*(1.2+m*.033),n*(.235+m*.008),0,y,h),e.stroke()};r&&f(Math.PI,2*Math.PI),e.save(),d(e,0,0,n,n,i),e.clip();for(let y=0;y<74;y++)d(e,l()*n-n*.5,(l()*2-1)*n,2*n,l()*n*.043,l()>.55?"#fffede1e":"#21133c1c",.02);let p=e.createRadialGradient(-n*.6,-n*.74,.06*n,-n*.53,-n*.6,1.62*n);p.addColorStop(0,"#ffefbe7a"),p.addColorStop(.32,"#fff7e300"),p.addColorStop(.76,"#231648bb"),p.addColorStop(1,"#0e1037fc"),d(e,0,0,n,n,p),e.restore(),r&&f(0,Math.PI),e.restore()}function we(){X.width=b*S,X.height=g*S,k.scale(S,S);let e=G(41+t.world),o=u[t.world][2];k.fillStyle="#0b102c",k.fillRect(0,0,b,g);for(let s=0;s<85;s++){let n=e()*b,i=g*(.16+.46*n/b+e()*.29);T(k,n,i,b*(.06+e()*.21),["#7a56cf23","#ee61b511","#2482bb20"][s%3])}for(let s=0;s<1100;s++){let n=e()*b,i=e()*g,r=e()**6*1.5+.29;k.globalAlpha=.24+e()*.75,d(k,n,i,r,r,"#fff8dd"),r>1.7&&(T(k,n,i,9,"#ffe6ae75"),d(k,n,i,.55,5,"#fff"),d(k,n,i,4,.55,"#fff"))}k.globalAlpha=1,t.view!==2&&(Q(k,b*.75,g*.245,Math.min(b*.1,g*.115),o,!0),Q(k,b*.215,g*.28,Math.min(b*.03,g*.041),"#caa2ff",!1))}function L(e,o,s,n="#fff3d9",i=15){a.save(),a.font="600 "+i+"px system-ui",a.textAlign="center",a.shadowColor="#0b0a22",a.shadowBlur=7,a.fillStyle=n,a.fillText(s,e,o),a.restore()}function E(e,o,s=2){a.strokeStyle=o,a.lineWidth=s,a.beginPath(),e.forEach(([n,i],r)=>r?a.lineTo(n,i):a.moveTo(n,i)),a.stroke()}function C(e,o,s,n,i,r){a.fillStyle=r,a.beginPath(),a.roundRect(e,o,s,n,i),a.fill()}function Z(e,o,s,n,i=1){a.save(),a.translate(e,o),a.scale(s*i,s),a.translate(0,Math.sin(R*3+e)*3),T(a,0,6,44,n+"53"),d(a,0,19,6,8+Math.sin(R*28)*3,"#81fdf8"),C(-10,9,20,9,3,"#536482"),E([[-5,-13],[-8,-26]],"#dfe2ea",2),d(a,-8,-27,3,3,"#ffab79");for(let r of[-1,1])C(r*21-5,-3,10,16,4,"#e38e5e"),C(r*21-5,-4,10,7,3,"#ffd588");d(a,0,0,19,17,"#9b92b8"),d(a,1,-3,18,15,"#fff1d4"),C(-10,-10,27,17,9,"#16223b");for(let r of[0,10])T(a,r,-1,8,n+"75"),d(a,r,-1,2.3,4,n);a.restore()}function K(e,o,s,n){d(a,e,o,52,16,"#20143896"),d(a,e,o-6,43,13,"#332641"),d(a,e,o-10,42,12,"#9789a4");for(let i=-1;i<=1;i++){let r=i===0?46:27;C(e+i*25-10,o-r-9,20,r,5,"#4b4663"),C(e+i*25-9,o-r-11,17,r-4,5,"#eee2ca"),C(e+i*25-8,o-r-7,15,9,3,n),C(e+i*25-8,o-r+4,15,6,2,"#343452")}if(s===0&&(E([[e,o-53],[e,o-84]],"#ffe4ba",3),T(a,e,o-83,22,"#ffc571ba"),d(a,e,o-83,4,4,"#fffbdc")),s===1){let i=R*2;for(let r=0;r<3;r++)E([[e,o-54],[e+Math.cos(i)*25,o-54+Math.sin(i)*25]],"#ffdc95",6),i+=2.094}s===2&&T(a,e,o-28,39,"#78ffecb0")}function Ce(){let e=G(48+t.world),o=u[t.world][2];a.save();let s=i=>248+Math.pow((i-610)/100,2)*2.95;a.beginPath();for(let i=-1e3;i<2300;i+=8)a.lineTo(i,s(i)+8*Math.sin(i*.02)+e()*4);a.lineTo(2300,1700),a.lineTo(-1e3,1700),a.closePath();let n=a.createLinearGradient(0,240,0,700);n.addColorStop(0,o),n.addColorStop(.13,u[t.world][3]),n.addColorStop(.65,"#29243f"),n.addColorStop(1,"#111026"),a.shadowColor=o,a.shadowBlur=23,a.fillStyle=n,a.fill(),a.shadowBlur=0,a.clip();for(let i=0;i<4;i++){let r=-440,l=s(r);for(;r<1750;){let f=r+10+e()*70,p=s(f)+e()*35+22*i;a.fillStyle=["#ffd59938","#3823493a","#2f215342","#20244348"][i],a.beginPath(),a.moveTo(r,l),a.lineTo(f,p),a.lineTo(f,640),a.lineTo(r,640),a.fill(),r=f,l=p}}for(let i=0;i<830;i++){let r=e()*1780-260,l=e()*490+250,f=e()**6*18+.9;d(a,r,l,f*1.45,f*.42,"#1b143553"),f>8?(d(a,r-2,l-2,f,f*.57,"#322746"),d(a,r-3,l-f*.42,f*.8,f*.35,"#ffe6ed23")):d(a,r,l-1,f,.68,"#ffe0cf35")}for(let i=0;i<28;i++){let r=e()*1590-200,l=e()*270+315;r>260&&r<1e3&&l<500||te(r,l,.22+e()*.54,o)}a.restore()}function te(e,o,s,n){a.save(),a.translate(e,o),a.scale(s,s),T(a,0,-16,54,n+"56");for(let i=-2;i<=2;i++){let r=47-Math.abs(i)*10;a.save(),a.translate(i*11,0),a.rotate(.21*i),a.fillStyle=n,a.beginPath(),a.moveTo(-9,0),a.lineTo(-7,-r*.77),a.lineTo(0,-r),a.lineTo(9,-r*.7),a.lineTo(6,0),a.fill(),E([[-6,-r*.71],[0,-r+3],[1,-5]],"#ffe6dc9a",3),a.restore()}a.restore()}function ne(e,o,s,n){let i=f=>[e[0]+(o[0]-e[0])*f,e[1]+(o[1]-e[1])*f-65*Math.sin(f*Math.PI)];E(Array.from({length:41},(f,p)=>i(p/40)),n+"90",1.6);let[r,l]=i(s);return T(a,r,l,18,n+"bf"),d(a,r,l,4,4,"#fff8df"),[r,l]}function Te(e,o,s="#ffdb9f"){let[n,i]=e;a.strokeStyle=s,a.lineWidth=1.3,a.beginPath(),a.ellipse(n,i+3,52+3*Math.sin(R*4),17,0,0,Math.PI*2),a.stroke();let r=18+o.length*8.3;C(n-r/2,i+28,r,29,14,"#111630ed"),L(n,i+48,o,s,14)}function ae(){let e=t.world;return t.phase<3?M:t.phase===3?x:t.phase===4?M:t.phase===5||t.phase===6?ye:t.phase>=7&&e===0&&!t.mines[0]||e>0&&!t.mines[e]?M:x}function xe(){Ce();let e=t.world,o=u[e][2];K(...x,0,o),t.mines[e]?(K(...M,1,o),ne(M,x,R*.4%1,o)):te(...M,1.15,o),!e&&t.phase>=6&&K(...ye,2,"#7cf0e2"),!e&&t.phase>=7&&(te(...ue,.83,o),L(920,488,"Rich vein","#ffd7ae"));for(let s=0;s<t.fleet[e];s++){let n=(R*.22+s*.29)%1,i=n<.5?n*2:2-2*n,r=s%2||e?M:ue;Z(x[0]+(r[0]-x[0])*i,x[1]+(r[1]-x[1])*i-54*Math.sin(Math.PI*i)-29-s*4,.57,"#fff0ac",n<.5?1:-1)}(t.phase<7||!t.mines[e])&&Te(ae(),t.phase===3?"Unload":t.phase===5?"Bay site":t.phase===6?"Probe bay":t.phase<2?"?  Signal":u[e][1]),t.phase!==3&&L(x[0],x[1]+35,e?"Outpost":"Base node"),t.mines[e]&&L(M[0],M[1]+36,u[e][1]+"  +"+be(e).toFixed(1)+"/s",o),v&&(a.setLineDash([3,8]),E([[t.x,t.y-14],v],"#9efbf488"),a.setLineDash([])),c&&c.elapsed>=0&&(E([[t.x,t.y-25],[c.dest[0],c.dest[1]-19]],"#98fff3",2.5),T(a,...c.dest,42,"#ffb767ae")),d(a,t.x,t.y,26,7,"#160f2775"),Z(t.x,t.y-36,1.18,"#85f5f8",v&&v[0]<t.x?-1:1),t.phase===3&&C(t.x-25,t.y+9,50,5,3,"#ffc571")}function Pe(){for(let e=1;e<4;e++)if(t.replicas[e]>0){let o=ne(u[0].slice(4),u[e].slice(4),1-t.replicas[e]/13,"#ffa878");Z(...o,.85,"#ffd798")}for(let e=1;e<4;e++){let o=u[e].slice(4),s=u[0].slice(4);if(t.routes[e]){let n=ne(o,s,t.carrier[e],u[e][2]);Z(...n,.52,u[e][2],-1)}else a.setLineDash([3,8]),E([o,s],"#f3e8ff40"),a.setLineDash([])}if(u.forEach(([e,o,s,,n,i],r)=>{let l=r===0?76:50;Q(a,n,i,l,s,r===0||r===2),(t.world===r||H()===r)&&(a.strokeStyle=t.world===r?"#ffdc9f":"#99fbef",a.lineWidth=1.45,a.beginPath(),a.arc(n,i,l+11+Math.sin(R*3)*2,0,Math.PI*2),a.stroke()),L(n,i+l+36,e+"  \xB7  "+o,s,17),L(n,i+l+55,t.routes[r]?"Connected":t.mines[r]?"Awaiting hauler":t.replicas[r]>0?"Copy inbound":"Survey","#e5e4fa",13),oe.push({x:n,y:i,r:l+33,i:r})}),t.refinery&&!t.foundry&&(K(...N,1,"#ffc379"),L(N[0],N[1]+33,"Plates  "+t.plates+" / 6","#ffdb87")),t.foundry){let[e,o]=N;T(a,e,o,115,"#ffc4776a");for(let s=0;s<16;s++){let n=R*.26+s*Math.PI/8;C(e+52*Math.cos(n)-6,o+52*Math.sin(n)-6,12,12,3,"#ffdf97")}Q(a,e,o,31,"#ffd98a",!1),L(e,o+80,"FIRST WONDER","#fff3cc")}}function be(e){return t.mines[e]*2+t.fleet[e]*1.5}function H(){return[1,2,3].find(e=>!t.routes[e]&&!t.replicas[e])}function Ae(e){t.stock[0]-=45,t.replicas[e]=13,A(325),I("A copy departs for "+u[e][0]+".")}function he(){t.stock[0]-=24,t.stock[1]-=8,t.refinery=!0,A(416),I("Refinery online.")}function I(e){w("#toast").textContent=e,_=3}function B(e){e===2&&t.phase<7||e===1&&t.phase<6||(t.view=e,v=null,c=null,we(),W(275,.4,.03,"sine",440),P())}function ge(e){t.world=e,t.x=435,t.y=419,B(0),I(u[e][0]+" \xB7 "+u[e][1])}function ve(){t.stock[0]-=12,t.fleet[t.world]++,A(392),I("Copy "+String(t.fleet.reduce((e,o)=>e+o,1)).padStart(2,"0")+" online."),t.phase===6&&(t.phase=7,B(1))}var Ie=[["Hello, little one.","A signal on the ridge. Fly to it or steer with WASD.","Approach signal",0,.2],["Something under the dust.","Scan the signal to identify the deposit.","Scan \xB7 F",0,1.1],["Ferrite. Enough for two.","Take a sample. Watch the beam fill your cargo hold.","Mine \xB7 M",0,2.4],["Bring it home.","Return to the base node to unload your first 12 ferrite.","Return & unload",0,.5],["Let the machine do it.","Put an extractor on the vein. It will keep mining while you explore.","Build extractor",12,1.3],["A workshop for copies.","The extractor supplies two ferrite a second. Build a bay on the ridge.","Build probe bay",10,1.3],["Make another you.","Your first copy will work the second vein while you fly.","Replicate",12,0]],U,F=[];function Re(){let e=t.world,o=H(),s=t.phase;if(s<7){let[n,i,r,l,f]=Ie[s];return[n,i,r,l,()=>{if(s===6)return ve();pe(ae(),f,()=>{t.stock[0]-=l,t.phase++,s===1&&I("Ferrite discovered"),s===3&&(t.stock[0]+=12),s===4&&(t.mines[0]=1,I("You never have to mine by hand again.")),A(262+s*22)})}]}if(t.foundry)return["One became many.",1+t.fleet.reduce((n,i)=>n+i)+3+" machines across four worlds. "+t.packets+" shipments delivered. Your orbital foundry is online.",t.view===2?"Pilot a probe":"See the network",0,()=>B(t.view===2?0:2)];if(t.view===2){if(o||t.replicas.some(Boolean)){let i=t.routes[1]&&!t.refinery,r=i&&t.stock[1]>=8?24:1/0;return["Where shall we go?",i?"Use 24 ferrite and 8 silica for a refinery. It will make plates while you expand. Click any world to land.":"Iona has silica for refining. Cinder and Vesper supply the foundry. Fly there yourself or pay more to send a copy that sets up the whole route.",i?"Build refinery":o?"Choose a world":"Copies in transit",r,i?he:null]}if(!t.refinery)return["Turn ore into plates.","The network is running. Build a refinery with 24 ferrite and 8 silica. It will forge plates for the foundry.","Build refinery",t.stock[1]>=8?24:1/0,he];let n=t.plates>=6&&t.stock[2]>=40&&t.stock[3]>=32;return["The first wonder.","Each plate uses 4 ferrite and 6 silica. The foundry needs 6 plates, 40 thermals and 32 prisms. Land on a world to add miners.",n?"Ignite foundry":"Awaiting cargo",n?0:1/0,()=>{t.plates-=6,t.stock[2]-=40,t.stock[3]-=32,t.foundry=1,V=5,A(220),I("Hello, everyone.")}]}return e&&t.replicas[e]?["A copy is on the way.","An autonomous probe will establish a mine and a route here in "+Math.ceil(t.replicas[e])+" seconds.","Return to hive",0,()=>B(2)]:e&&!t.mines[e]?["An unfamiliar horizon.","Your copy is still mining on Rhea. Survey the signal here and seed a new extractor.","Survey & build",14,()=>pe(M,2,()=>{t.stock[0]-=14,t.mines[e]=1,A(440)})]:e&&!t.routes[e]?["Close the loop.",Math.floor(t.bins[e])+" "+u[e][1].toLowerCase()+" waiting locally. Assign a hauler to bring it home.","Link to Rhea",12,()=>{t.stock[0]-=12,t.routes[e]=!0,A(330),B(2),I("Hauler launched")}]:[o?"You are a fleet.":"Four worlds, one network.",o?"Your miner adds 1.5 ferrite per second. Make another copy or zoom out to find new resources.":"Watch the shipments converge on Rhea to forge your first wonder.","Open hive map",0,()=>B(2)]}function pe(e,o,s){c={dest:e,duration:o,done:s,elapsed:-1},v=[e[0]-45,e[1]+12],W(200,.32,.03,"sine",500)}function P(){let[e,o,s,n,i]=Re(),r=t.world,l=!!c||n>t.stock[0];U=l?null:i;let f=c?c.elapsed<0?"Flying\u2026":"Working \xB7 "+Math.round(100*c.elapsed/c.duration)+"%":s+(n&&isFinite(n)?" \xB7 "+n+" Fe":"");if(F=[],t.view===2&&!t.foundry){for(let h=1;h<=3;h++)!t.routes[h]&&!t.replicas[h]&&F.push(["Fly to "+u[h][0],()=>ge(h),!1]);H()&&!t.mines[H()]&&F.push(["Send copy to "+u[H()][0]+" \xB7 45 Fe",()=>Ae(H()),t.stock[0]<45])}!c&&t.phase>=7&&t.view!==2&&t.mines[r]&&t.fleet[r]<6&&F.push(["+ Miner \xB7 12 Fe",ve,t.stock[0]<12]),t.phase>=7&&F.push([t.rate===1?"1\xD7 speed":"3\xD7 speed",()=>t.rate=t.rate===1?3:1,!1]);let p=[e,o,f,l,r,t.view,t.phase,F.map(h=>h[0]+h[2]),!!i].join();de!==p&&(de=p,w("#place").textContent=t.view===2?"Solace system":u[r][0]+"  /  "+(t.view===0?"Pilot":"Command"),w("#chapter").textContent=t.foundry?"Orbital foundry":t.phase<7?"Flight log  \xB7  0"+(t.phase+1):"Hive  \xB7  "+t.routes.filter(Boolean).length+" / 4 worlds linked",w("h2").textContent=e,w("#hint").textContent=o,w("#choices").innerHTML=(!i&&H()?"":'<button id="go" '+(l?"disabled":"")+">"+f+"</button>")+F.map(([h,,m],Me)=>'<button data-extra="'+Me+'" '+(m?"disabled":"")+">"+h+"</button>").join(""),w("#views").innerHTML=["Pilot","Command","Hive"].map((h,m)=>m&&t.phase<m+5?"":'<button class="'+(m===t.view?"on":"")+'" data-view="'+m+'">'+h+"</button>").join(""));let y=(t.phase===3?"<span><b>Cargo</b>12 Fe</span>":"")+u.map(([,h],m)=>t.phase<4||!t.routes[m]&&t.stock[m]<1?"":"<span><b>"+h+"</b>"+Math.floor(t.stock[m])+"</span>").join("");t.refinery&&(y+="<span><b>Plates</b>"+t.plates+"</span>"),t.phase>=7&&(y+="<span><b>Probes</b>"+(1+t.fleet.reduce((h,m)=>h+m)+t.routes.filter(Boolean).length-1)+"</span>"),w("#stats").innerHTML!==y&&(w("#stats").innerHTML=y),le("von",t)}function re(){if(U){let e=U;U=null,e(),P()}}w("#choices").onclick=e=>{e.target.id==="go"?re():e.target.dataset.extra!==void 0&&(F[e.target.dataset.extra][1](),P())};w("#views").onclick=e=>{e.target.dataset.view!==void 0&&B(+e.target.dataset.view)};function Fe(e,o){v=[D(e,148,1050),D(o,310,515)],c=null,P()}$.onpointerdown=e=>{let o=(e.clientX-b/2)/(Y*O)+J,s=(e.clientY-g*.485)/(Y*O)+376;if(t.view===2){let i=oe.find(r=>Math.hypot(o-r.x,s-r.y)<r.r);i&&ge(i.i);return}let n=ae();Math.hypot(o-n[0],s-n[1])<78&&!c&&t.view!==2?re():Fe(o,s)};addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey)return;let o=e.key.toLowerCase();j[o]=!0,!e.repeat&&((o===" "||o==="f"&&t.phase===1||o==="m"&&t.phase===2)&&(e.preventDefault(),re()),["1","2","3"].includes(o)&&B(+o-1))});addEventListener("keyup",e=>j[e.key.toLowerCase()]=!1);addEventListener("blur",()=>j={});function Le(e){R+=e,t.time+=e,_-=e,w("#toast").style.opacity=_>0?1:0;let o=(j.d?1:0)-(j.a?1:0),s=(j.s?1:0)-(j.w?1:0);if((o||s)&&t.view!==2&&(c=v=null,t.x=D(t.x+e*o*238,128,1072),t.y=D(t.y+e*s*238,290,520)),!c&&t.phase===0&&Math.hypot(t.x-760,t.y-371)<85&&(t.phase++,P()),v){let n=v[0]-t.x,i=v[1]-t.y,r=Math.hypot(n,i),l=e*270;r<l?(v=null,c&&(c.elapsed=0),t.phase===0&&Math.hypot(t.x-760,t.y-371)<85&&!c&&(t.phase++,P())):r>0&&(t.x+=n/r*l,t.y+=i/r*l)}if(c&&c.elapsed>=0&&(c.elapsed+=e,c.elapsed>=c.duration)){let n=c.done;c=null,n(),P()}for(let n=0;n<4;n++){t.replicas[n]>0&&(t.replicas[n]=Math.max(0,t.replicas[n]-e),t.replicas[n]||(t.mines[n]=1,t.fleet[n]=1,t.routes[n]=!0,A(280),I(u[n][0]+" is linked.")));let i=e*be(n);n===0?t.stock[0]+=i:t.mines[n]&&(t.bins[n]+=i,t.routes[n]&&(t.carrier[n]+=e/4,t.carrier[n]>=1&&(t.carrier[n]--,t.stock[n]+=t.bins[n],t.bins[n]=0,t.packets++,t.view===2&&W(335+50*n,.26,.018))))}t.refinery&&t.plates<6&&t.stock[0]>=4&&t.stock[1]>=6&&!t.foundry&&(t.forge+=e,t.forge>=2.5&&(t.forge=0,t.plates++,t.stock[1]-=6,t.stock[0]-=4,W(555,.3))),ee+=e,ee>.17&&(ee=0,P())}function ke(e){let o=Math.max(.001,Math.min((e-ce)/1e3,.12));if(ce=e,Le(o*t.rate),V=Math.max(0,V-o),O+=((t.view===0?1.27:t.view===2?1:1.01)-O)*Math.min(o*4,1),J+=((t.view===0?D(570+(t.x-530)*.6,497,693):600)-J)*Math.min(o*5,1),a.setTransform(1,0,0,1,0,0),a.drawImage(X,0,0),a.setTransform(S,0,0,S,b*.5*S,g*.485*S),a.scale(Y*O,Y*O),a.translate(-J,-376),oe=[],t.view===2?Pe():xe(),V)for(let s=0;s<120;s++){let n=s*2.4,i=(5-V)*(55+s%7*17);d(a,524+Math.sin(n)*i,369+Math.cos(n)*i,2,2,"#ffdc95")}requestAnimationFrame(ke)}se("von",()=>{t=me(),c=v=null,_=V=0,ie(),P()});addEventListener("resize",ie);ie();P();requestAnimationFrame(ke);})();
+</script></body>
+</html>

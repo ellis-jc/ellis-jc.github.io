@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ellis Crosby — Things I’ve built</title>
+    <meta
+      name="description"
+      content="45 things I’ve built, from live presentations and AI benchmarks to a space game about outsourcing your own job."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ellis Crosby — Things I’ve built" />
+    <meta property="og:description" content="45 projects, from testing AI models at Spring Prompt to building live presentations at Sparkler and telling bedtime stories at Scarlett Panda." />
+    <meta property="og:image" content="https://ellis-jc.github.io/assets/profilepic.jpeg" />
+    <link rel="icon" href="assets/profilepic.jpeg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="name" href="#top"
+          ><span class="portrait"
+            ><img src="assets/profilepic.jpeg" alt="" /></span
+          >Ellis Crosby</a
+        >
+        <nav>
+          <a href="#about">About me</a
+          ><span class="social"
+            ><a href="https://x.com/elliscrosby" target="_blank" rel="noopener"
+              >X</a
+            ><a
+              href="https://www.linkedin.com/in/ellisjcrosby/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            ><a
+              href="https://github.com/ellis-jc"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            ></span
+          ><a class="now" href="#spring-prompt"
+            ><i></i>Spring Prompt · 2025–present <span>↗</span></a
+          >
+        </nav>
+      </header>
+      <section class="intro">
+        <div>
+          <h1>Hi, I’m Ellis. Curiosity keeps me busy.</h1>
+          <p>
+            I got into AI trying to squeeze an ad into 30 characters. These days
+            I’m building <a href="#spring-prompt">Spring Prompt</a> to help
+            teams test the AI in their products. In my spare time I’m learning
+            French, which is how I ended up building
+            <a href="#paris">a spy game</a> and
+            <a href="#pastry">a man who throws croissants</a>.
+          </p>
+          <div class="coffee">
+            <a href="https://cal.com/ellis-incremento/15min" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2.3M2 21h18M8 6c1.8-1.7-1.7-2.3 0-4M13 6c1.8-1.7-1.7-2.3 0-4"/>
+              </svg>
+              Grab a coffee with me <span aria-hidden="true">↗</span>
+            </a>
+            <span>15 minutes to talk AI. No sales pitch, promise.</span>
+          </div>
+        </div>
+        <nav id="years" aria-label="Jump to a year"></nav>
+      </section>
+      <section id="spotlight" aria-labelledby="spot-title" hidden>
+        <div class="section-head"><h2 id="spot-title">What I’m working on</h2><button id="to-archive">All projects ↓</button></div>
+        <div id="leaders"></div>
+        <details id="method"><summary></summary><p></p></details>
+      </section>
+      <div class="section-head archive-title"><h2 id="archive" tabindex="-1">All projects</h2></div>
+      <div class="toolbar">
+        <div id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="right">
+          <select aria-label="Filter by status" id="statusFilter">
+            <option value="">All statuses</option></select
+          ><select aria-label="Order projects" id="order">
+            <option value="new">Newest first</option>
+            <option value="recent">Last updated</option>
+            <option value="active">Most active</option>
+            <option value="old">Oldest first</option>
+          </select>
+          <div id="views" role="group" aria-label="View">
+            <button
+              aria-label="Grid view"
+              title="Grid view"
+              aria-pressed="true"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <rect x="2" y="2" width="7" height="7" rx="1.2" />
+                <rect x="11" y="2" width="7" height="7" rx="1.2" />
+                <rect x="2" y="11" width="7" height="7" rx="1.2" />
+                <rect x="11" y="11" width="7" height="7" rx="1.2" />
+              </svg>
+            </button>
+            <button
+              aria-label="List view"
+              title="List view"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7">
+                <path d="M2 4h16M2 10h16M2 16h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p id="ranking-note" hidden aria-live="polite"></p>
+      <div id="gallery" aria-label="Projects"></div>
+      <p class="date-note">
+        The dates mark work recorded in project files, repositories and notes.
+        Some projects launched later, some never did.
+      </p>
+      <footer>
+        <a href="#top">Ellis Crosby</a><a href="#top">Back to top ↑</a>
+      </footer>
+    </main>
+    <dialog id="detail" aria-labelledby="title"><div id="shell"></div></dialog>
+    <dialog id="player" aria-label="Game">
+      <div class="playerbar"><b></b><button id="stop">Exit game ×</button></div>
+    </dialog>
+    <script src="projects.js"></script>
+    <script src="covers.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
